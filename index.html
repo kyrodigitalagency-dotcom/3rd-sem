@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AABHAS.EXE - Portfolio</title>
+    <!-- Use Press Start 2P for retro pixel font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <div class="start-content">
+                <h1 class="game-title">SUPER JURY<br>REMASTERED</h1>
+                <button id="play-btn" class="pixel-btn start-btn">PLAY NOW</button>
+                <p class="start-hint">&copy; 2026 JURY ENTERTAINMENT</p>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas>
+        <!-- HUD -->
+        <div id="hud">
+            <div id="score">SCORE: 0</div>
+            <div id="level-name">PORTFOLIO WORLD 1-1</div>
+            <button id="dashboard-btn" class="pixel-btn" style="padding: 10px; font-size: 14px; background: #e52521; box-shadow: inset -4px -4px 0px rgba(0,0,0,0.5);">INDEX</button>
+        </div>
+        
+        <div id="controls-hint">PRESS [D] OR [&rarr;] TO WALK<br>PRESS [SPACE] TO JUMP</div>
+        
+        <!-- Modals -->
+        <div id="modal" class="hidden">
+            <div class="modal-content">
+                <p id="assignment-name">ASSIGNMENT NAME</p>
+                <div id="button-container" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;"></div>
+                <p class="close-hint">Press [ESC] or click outside to resume</p>
+            </div>
+        </div>
+
+        <div id="level-complete" class="hidden">
+            <div class="modal-content">
+                <h2>LEVEL COMPLETE</h2>
+                <p>YOU'VE SEEN IT ALL.<br><br>GAME OVER (FOR NOW).</p>
+                <button id="restart-btn" class="pixel-btn">RESTART</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Modal -->
+        <div id="dashboard-modal" class="hidden">
+            <div class="modal-content dashboard-content">
+                <h2 class="dashboard-title">LEVEL SELECT</h2>
+                <div class="dashboard-list"></div>
+                <button id="close-dashboard-btn" class="pixel-btn" style="margin-top: 30px; background: #5c94fc;">RETURN</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
