@@ -71,6 +71,20 @@ const buttonContainer = document.getElementById('button-container');
 const levelCompleteModal = document.getElementById('level-complete');
 const restartBtn = document.getElementById('restart-btn');
 
+function createLinkButton(btnInfo, isDashboard = false) {
+    const a = document.createElement('a');
+    a.href = btnInfo.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.className = 'pixel-btn';
+    if (isDashboard) {
+        a.style.fontSize = '10px';
+        a.style.padding = '8px 12px';
+    }
+    a.textContent = btnInfo.text;
+    return a;
+}
+
 function openModal(coinData) {
     gameState = 'paused';
     bgMusic.pause();
@@ -81,12 +95,7 @@ function openModal(coinData) {
     
     // Create new buttons
     coinData.buttons.forEach(btnInfo => {
-        const a = document.createElement('a');
-        a.href = btnInfo.url;
-        a.target = '_blank';
-        a.className = 'pixel-btn';
-        a.textContent = btnInfo.text;
-        buttonContainer.appendChild(a);
+        buttonContainer.appendChild(createLinkButton(btnInfo));
     });
     
     modal.classList.remove('hidden');
@@ -120,17 +129,14 @@ playBtn.addEventListener('click', () => {
 });
 
 const groundHeight = 80;
-const levelWidth = 12000;
+const levelWidth = 7200;
 
 // Gaps in the floor
 const gaps = [
     { start: 800, end: 920 },
     { start: 2200, end: 2320 },
     { start: 3800, end: 3920 },
-    { start: 5400, end: 5520 },
-    { start: 6800, end: 6920 },
-    { start: 8200, end: 8320 },
-    { start: 9800, end: 9920 }
+    { start: 5400, end: 5520 }
 ];
 
 let lastCheckpoint = 100;
@@ -294,15 +300,19 @@ const player = {
 // Coins - placed roughly every 15-20 seconds walking distance (speed 6 ~360px/s)
 // 15 seconds * 360 = 5400px. Let's space them 1500px apart for good pacing.
 const coinsData = [
-    { x: 1500, name: "Prompting Practice and Exploration", buttons: [{ text: "OPEN \u2192", url: "https://canva.link/x3nb4mra463101j" }], collected: false },
-    { x: 3000, name: "LoRA Model and Teachable Machine", buttons: [{ text: "OPEN \u2192", url: "https://canva.link/qrojw4o7d3pt8j0" }], collected: false },
-    { x: 4500, name: "Figma", buttons: [{ text: "OPEN \u2192", url: "https://www.figma.com/proto/90N14ZoaES6P27Emq8AJ0L/Untitled?node-id=0-1&t=3ZRYqTdY8e3I6mJu-1" }], collected: false },
-    { x: 6000, name: "Chindogu", buttons: [{ text: "OPEN \u2192", url: "https://canva.link/7w30kvdwm6xql0n" }], collected: false },
-    { x: 7500, name: "Biophilic Audit", buttons: [{ text: "OPEN \u2192", url: "https://canva.link/w7yf3e0gabxa7lc" }], collected: false },
-    { x: 9000, name: "Zoo", buttons: [{ text: "OPEN \u2192", url: "visit-dehradun%20zoo.pdf" }], collected: false },
-    { x: 10500, name: "System Thinking", buttons: [
-        { text: "PRESENTATION & RESEARCH", url: "https://canva.link/59dfya143s09u5r" },
-        { text: "PROTOTYPE", url: "https://jaldoot-tau.vercel.app/" }
+    { x: 1500, name: "Design Research Methods", buttons: [
+        { text: "PRESENTATION", url: "Unintentional-Doomscrolling-User-Research-Study.pdf" },
+        { text: "RESEARCH PAPER", url: "Not-How-Long-But-What-It-Replaces-Research-Paper.pdf" }
+    ], collected: false },
+    { x: 3000, name: "Visual Design", buttons: [
+        { text: "CASE STUDY", url: "Pathly-UX-Case-Study.pdf" },
+        { text: "FIGMA PROTOTYPE", url: "https://www.figma.com/proto/uvmsbzgAsCjQiuF96zFguI/Untitled?node-id=0-1&t=EfaLbu12e97SeM7h-1" }
+    ], collected: false },
+    { x: 4500, name: "Product Packaging Elective", buttons: [
+        { text: "OPEN \u2192", url: "Honey-Bottle-Repackaged.pdf" }
+    ], collected: false },
+    { x: 6000, name: "Summer Project", buttons: [
+        { text: "OPEN \u2192", url: "Rallys_Semester_Project.pdf" }
     ], collected: false }
 ];
 
@@ -329,14 +339,7 @@ coinsData.forEach((coin, index) => {
     linksDiv.className = 'dashboard-links';
     
     coin.buttons.forEach(btn => {
-        const a = document.createElement('a');
-        a.href = btn.url;
-        a.target = '_blank';
-        a.className = 'pixel-btn';
-        a.style.fontSize = '10px';
-        a.style.padding = '8px 12px';
-        a.textContent = btn.text;
-        linksDiv.appendChild(a);
+        linksDiv.appendChild(createLinkButton(btn, true));
     });
     
     item.appendChild(linksDiv);
@@ -344,22 +347,29 @@ coinsData.forEach((coin, index) => {
 });
 
 dashboardBtn.addEventListener('click', () => {
-    if (gameState === 'playing' || gameState === 'start') {
+    if (gameState === 'playing') {
         gameState = 'paused';
         bgMusic.pause();
         dashboardModal.classList.remove('hidden');
     }
 });
 
+const startIndexBtn = document.getElementById('start-index-btn');
+if (startIndexBtn) {
+    startIndexBtn.addEventListener('click', () => {
+        dashboardModal.classList.remove('hidden');
+    });
+}
+
 closeDashboardBtn.addEventListener('click', () => {
-    gameState = 'playing';
-    const startScreen = document.getElementById('start-screen');
-    if (!startScreen.classList.contains('hidden')) {
-        startScreen.classList.add('hidden');
-        initAudio();
-    }
-    bgMusic.play().catch(e => console.log(e));
     dashboardModal.classList.add('hidden');
+    const startScreen = document.getElementById('start-screen');
+    if (startScreen.classList.contains('hidden')) {
+        gameState = 'playing';
+        bgMusic.play().catch(e => console.log(e));
+    } else {
+        gameState = 'start';
+    }
 });
 
 function drawCoin(ctx, x, y, width, height) {
@@ -373,6 +383,29 @@ function drawCoin(ctx, x, y, width, height) {
         ctx.fillStyle = '#fff';
         ctx.fillRect(x + width*0.4, y + height*0.2, width*0.2, height*0.6); // Inner shine
     }
+}
+
+function drawBox(ctx, x, y, width, height) {
+    ctx.fillStyle = '#c84b31'; // Retro brick orange/red
+    ctx.fillRect(x, y, width, height);
+    
+    // Highlight
+    ctx.fillStyle = '#e87b61';
+    ctx.fillRect(x, y, width, 4);
+    ctx.fillRect(x, y, 4, height);
+    
+    // Shadow
+    ctx.fillStyle = '#8b2b11';
+    ctx.fillRect(x, y + height - 4, width, 4);
+    ctx.fillRect(x + width - 4, y, 4, height);
+    
+    // Inner document/file icon
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(x + 12, y + 16, width - 24, height - 32);
+    ctx.fillStyle = '#ccc';
+    ctx.fillRect(x + 16, y + 22, width - 32, 4);
+    ctx.fillRect(x + 16, y + 30, width - 32, 4);
+    ctx.fillRect(x + 16, y + 38, width - 32, 4);
 }
 
 // Scenery
@@ -466,24 +499,27 @@ function update() {
     if (gameState === 'playing') {
         player.update();
         
-        // Coin Collision
+        // Coin Collision & Interaction
         coins.forEach(coin => {
-            if (!coin.collected) {
-                const coinWidth = 48;
-                const coinHeight = 64;
-                const coinY = canvas.height - groundHeight - 160;
+            const coinWidth = 48;
+            const coinHeight = 64;
+            const coinY = canvas.height - groundHeight - 160;
+            
+            // AABB Collision
+            if (player.x < coin.x + coinWidth &&
+                player.x + player.width > coin.x &&
+                player.y < coinY + coinHeight &&
+                player.y + player.height > coinY) {
                 
-                // AABB Collision
-                if (player.x < coin.x + coinWidth &&
-                    player.x + player.width > coin.x &&
-                    player.y < coinY + coinHeight &&
-                    player.y + player.height > coinY) {
-                    
+                if (!coin.collected) {
                     coin.collected = true;
                     score++;
                     lastCheckpoint = coin.x + 100; // Checkpoint saved
                     document.getElementById('score').textContent = 'SCORE: ' + score;
                     playCoinSound();
+                    openModal(coin);
+                } else if (keys['KeyE']) {
+                    keys['KeyE'] = false; // Prevent rapid re-opening
                     openModal(coin);
                 }
             }
@@ -628,19 +664,31 @@ function draw() {
         ctx.fillRect(flagX, canvas.height - groundHeight - 180, 160, 20); // base of battlements
     }
 
-    // Draw Coins
+    // Draw Coins and Boxes
     coins.forEach(coin => {
-        if (!coin.collected) {
-            const cx = coin.x - camera.x;
-            if (cx > -50 && cx < canvas.width + 50) {
+        const cx = coin.x - camera.x;
+        if (cx > -50 && cx < canvas.width + 50) {
+            if (!coin.collected) {
                 const coinY = canvas.height - groundHeight - 140 + Math.sin(Date.now() / 150) * 8;
-                
                 // Spin animation
                 const spin = Math.sin(Date.now() / 200);
                 const width = Math.max(8, 48 * Math.abs(spin));
                 const offsetX = cx + (48 - width) / 2;
                 
                 drawCoin(ctx, offsetX, coinY, width, 64);
+            } else {
+                // Draw a small file box that remains
+                const boxY = canvas.height - groundHeight - 140;
+                drawBox(ctx, cx, boxY, 48, 64);
+                
+                // Show prompt if player is nearby
+                if (Math.abs(player.x - coin.x) < 60) {
+                    ctx.fillStyle = '#fff';
+                    ctx.font = '10px "Press Start 2P", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('PRESS [E]', cx + 24, boxY - 15);
+                    ctx.textAlign = 'left'; // reset
+                }
             }
         }
     });
